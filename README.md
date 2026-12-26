@@ -15,7 +15,7 @@ Nyisd meg az `index.html` fájlt egy asztali böngészőben. Telepíteni nem kel
 | Szóköz | ugrás |
 | P / M | szünet / némítás |
 
-A sebzés a penge valódi sebességétől és a találat helyétől függ. A csapkodás kifáraszt, és fáradtan gyengébbet ütsz. Minden győzelem után gyorsabb ellenfél jön.
+A sebzés a penge valódi sebességétől és a találat helyétől függ. A futás, az ugrás és a csapkodás kifáraszt: fáradtan lassabban mozogsz, lassabb a kardod, és gyengébbet ütsz. Megállva hamar kifújod magad, de a hosszú harc tartósan is kimerít (a sárga csík csíkozott része). Az ellenfél ugyanígy fárad. Minden győzelem után gyorsabb ellenfél jön.
 
 ## Fejlesztés
 

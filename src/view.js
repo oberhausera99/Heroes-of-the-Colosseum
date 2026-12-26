@@ -336,10 +336,12 @@ export class View {
     // Kamera: lépésritmus, rázkódás, halál
     const bob = p.pos.y > 0 ? 0 : Math.sin(p.stepDist / 1.25 * Math.PI) * 0.022 * Math.min(1, p.vel.length() / 2);
     const d = this.death * this.death * (3 - 2 * this.death);
-    cam.position.copy(p.eye); cam.position.y += bob - d * 1.45; cam.quaternion.copy(p.quat);
+    // Kifulladva zihálás: lassan emelkedő-süllyedő tekintet
+    const pant = (1 - sim.freshness) * (1 - d) * Math.sin(this.time * 6.5);
+    cam.position.copy(p.eye); cam.position.y += pant * 0.014 + bob - d * 1.45; cam.quaternion.copy(p.quat);
     this.shake = Math.max(0, this.shake - dt * 3.5);
     const k = this.shake * this.shake * 0.035, t = this.time * 60;
-    cam.rotateX(Math.sin(t) * k + d * 0.25); cam.rotateY(Math.sin(t * 1.3 + 1) * k); cam.rotateZ(Math.sin(t * 0.9) * k + d * 1.25);
+    cam.rotateX(pant * 0.007); cam.rotateX(Math.sin(t) * k + d * 0.25); cam.rotateY(Math.sin(t * 1.3 + 1) * k); cam.rotateZ(Math.sin(t * 0.9) * k + d * 1.25);
 
     this.sun.target.position.set((p.pos.x + e.pos.x) / 2, 0, (p.pos.z + e.pos.z) / 2);
     this.sun.position.copy(this.sun.target.position).add(V(9, 15, 7));

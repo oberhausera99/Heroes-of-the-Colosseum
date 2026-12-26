@@ -46,6 +46,7 @@ export const sfx = {
   hit(p) { burst('lowpass', 900, 150, 0.18, 1.1 * p); tone(130, 45, 0.16, 0.7 * p); burst('bandpass', 2600, 700, 0.1, 0.35 * p, 2); },
   swing(p) { burst('bandpass', 500, 1500, 0.2, 0.32 * p, 2.5); },
   step() { burst('lowpass', 420, 160, 0.09, 0.13); },
+  breath(p) { burst('bandpass', 700, 1500, 0.32, 0.22 * p, 1.6); setTimeout(() => burst('bandpass', 1100, 420, 0.42, 0.26 * p, 1.4), 330); },
   land() { burst('lowpass', 500, 90, 0.18, 0.45); },
   drum() { tone(95, 42, 0.7, 0.9); },
   cheer(level, secs) {

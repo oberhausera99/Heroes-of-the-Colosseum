@@ -83,3 +83,35 @@ test('a harc halálig tart: a tétlen játékos veszít, a védekező játékos 
   for (let i = 0; i < 5; i++) { const idle = new Sim({ rng: seeded(i) }); run(idle, 60); assert.equal(idle.over, 'lose'); }
   assert.ok(stats['védekező'] > stats['csapkodó']);
 });
+
+// Fáradás: ellenfél nélküli erőpróba
+const flail = (t) => ({ mx: Math.sin(t * 12) * 0.95, my: 0.1 });
+function peak(sim, input) { let sp = 0; run(sim, 1.5, (t) => { sp = Math.max(sp, sim.player.sword.speed); return input(t); }); return sp; }
+test('a hosszú csapkodás lelassítja a kardot és tartósan kimerít', () => {
+  const sim = dummy(9), before = peak(sim, flail);
+  run(sim, 20, flail);
+  assert.ok(sim.player.stamina < 12, `szusz: ${sim.player.stamina}`);
+  const after = peak(sim, flail);
+  console.log(`csúcssebesség: ${before.toFixed(1)} -> ${after.toFixed(1)} m/s, erőnlét: ${sim.player.energy.toFixed(0)}`);
+  assert.ok(after < before * 0.75); assert.ok(sim.player.energy < 60);
+});
+test('a futás kifáraszt és lelassít, pihenve visszajön a szusz', () => {
+  const sim = dummy(9), circle = () => ({ r: 1 });
+  run(sim, 1, circle); const v0 = sim.player.vel.length();
+  let empty = 0; run(sim, 60, (t) => { if (!empty && sim.player.stamina < 12) empty = t; return circle(); });
+  const v1 = sim.player.vel.length();
+  console.log(`futás: ${v0.toFixed(1)} -> ${v1.toFixed(1)} m/s, kifulladás ${empty.toFixed(0)} s után`);
+  assert.ok(v1 < v0 * 0.8); assert.ok(empty > 10);
+  run(sim, 5); assert.ok(sim.player.stamina > 35);
+  assert.ok(sim.player.stamina <= sim.player.energy);
+});
+test('nyugodt kardtartás és lassú mozdulat nem fáraszt', () => {
+  const sim = dummy(9);
+  run(sim, 1); run(sim, 10, (t) => ({ mx: Math.sin(t) * 0.5 }));
+  assert.ok(sim.player.stamina > 95);
+});
+test('az ellenfél is fárad a támadásoktól', () => {
+  const sim = new Sim({ rng: seeded(3) });
+  run(sim, 40, (t, s) => { s.player.hp = 100; return { block: true }; });
+  assert.ok(sim.enemy.energy < 75, `erőnlét: ${sim.enemy.energy}`);
+});

@@ -80,6 +80,8 @@ function handle(ev) {
     case 'clash': sfx.clash(ev.power); hitstop = 0.03; break;
     case 'swing': sfx.swing(ev.power); break;
     case 'step': sfx.step(); break;
+    case 'breath': sfx.breath(ev.power); break;
+    case 'winded': say('Kifulladtál!'); break;
     case 'land': sfx.land(); break;
     case 'hit':
       sfx.hit(Math.min(1, 0.4 + ev.dmg / 25)); sfx.cheer(0.22, 1.8); hitstop = 0.055;
@@ -117,7 +119,7 @@ function frame(now) {
   }
   view.update(sim, sdt);
   $('hpMe').style.width = sim.player.hp + '%'; $('hpFoe').style.width = sim.enemy.hp + '%';
-  $('st').style.width = sim.player.stamina + '%'; $('st').classList.toggle('low', sim.player.stamina < 20);
+  $('tired').style.width = 100 - sim.player.energy + '%'; $('st').style.width = sim.player.stamina + '%'; $('st').classList.toggle('low', sim.player.stamina < 20);
 }
 if (view) requestAnimationFrame(frame);
 
